@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reels Timeline</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <header class="header">
+      <div class="header-top">
+        <h1>Reels Timeline</h1>
+        <span class="status" id="statusText">Active</span>
+      </div>
+      <p class="header-desc">Scrub, speed control, and shortcuts for Instagram Reels</p>
+    </header>
+
+    <main class="main">
+      <div class="block">
+        <div class="row">
+          <div>
+            <span class="label">Extension</span>
+            <span class="hint">Show timeline on reels</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="enabledToggle" checked>
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+
+        <div class="row">
+          <div>
+            <span class="label">Pause while scrubbing</span>
+            <span class="hint">Pause when dragging the bar</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="pauseScrubbingToggle" checked>
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+
+        <div class="row">
+          <div>
+            <span class="label">Keyboard shortcuts</span>
+            <span class="hint">J, K, L and arrows</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="keyboardShortcutsToggle" checked>
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+
+        <div class="row">
+          <div>
+            <span class="label">Buffered progress</span>
+            <span class="hint">Gray bar shows loaded amount</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="showBufferedToggle" checked>
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+
+        <div class="row">
+          <div>
+            <span class="label">Remember speed</span>
+            <span class="hint">Keep 1.5x etc across reels</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="rememberSpeedToggle" checked>
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="row row-select">
+          <div>
+            <span class="label">Seek step (J / L)</span>
+            <span class="hint">Seconds to skip</span>
+          </div>
+          <select id="seekStepSelect" class="select">
+            <option value="5">5s</option>
+            <option value="10" selected>10s</option>
+            <option value="15">15s</option>
+            <option value="30">30s</option>
+          </select>
+        </div>
+
+        <div class="row row-select">
+          <div>
+            <span class="label">Default speed</span>
+            <span class="hint">New reels start at</span>
+          </div>
+          <select id="defaultSpeedSelect" class="select">
+            <option value="0.25">0.25x</option>
+            <option value="0.5">0.5x</option>
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="1.75">1.75x</option>
+            <option value="2">2x</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="row">
+          <div>
+            <span class="label">Play/pause button</span>
+            <span class="hint">On the timeline bar</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="showPlayPauseToggle" checked>
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+
+        <div class="row">
+          <div>
+            <span class="label">Picture-in-picture</span>
+            <span class="hint">Float video in a window</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="showPiPToggle" checked>
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="block shortcuts-block">
+        <div class="shortcuts-header">Shortcuts</div>
+        <div class="shortcuts-grid">
+          <div class="shortcut"><kbd>K</kbd><span>Play / pause</span></div>
+          <div class="shortcut"><kbd>J</kbd><span>Rewind</span></div>
+          <div class="shortcut"><kbd>L</kbd><span>Forward</span></div>
+          <div class="shortcut"><kbd>←</kbd><kbd>→</kbd><span>Seek 5s</span></div>
+          <div class="shortcut"><kbd>Shift</kbd>+<kbd>←</kbd><span>Seek 10s back</span></div>
+          <div class="shortcut"><kbd>Shift</kbd>+<kbd>→</kbd><span>Seek 10s fwd</span></div>
+          <div class="shortcut"><kbd>,</kbd><kbd>.</kbd><span>Frame step</span></div>
+        </div>
+      </div>
+
+      <div class="block block-muted">
+        <div class="row">
+          <div>
+            <span class="label">Debug mode</span>
+            <span class="hint">Console logs</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="debugModeToggle">
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <button id="resetButton" class="btn-reset">Reset</button>
+      <span class="version">v1.0.2</span>
+      <span class="credits"><a href="https://sarthak.lol" target="_blank" rel="noopener">Sarthak</a></span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
